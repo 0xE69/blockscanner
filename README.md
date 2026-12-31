@@ -1,134 +1,68 @@
-# BlockScanner
+# ![BlockScanner for Minecraft Forge](docs/assets/blockscanner.svg)
 
-A Minecraft Forge mod for scanning and replacing modded blocks to help with world maintenance and mod transitions.
+[**Download 1.1.0**](https://github.com/0xE69/blockscanner/releases/tag/v1.1.0) · [Operator guide](docs/OPERATIONS.md) · [All 19 commands](docs/COMMANDS.md) · [Build from source](docs/BUILDING.md) · [Report an issue](https://github.com/0xE69/blockscanner/issues)
 
-## Overview
+**Retiring a mod from a world you want to keep?** BlockScanner finds its blocks, records their registry IDs and lets you swap them for blocks that will stay installed. Run it in single-player or on a Forge server.
 
-BlockScanner provides tools to scan Minecraft worlds for blocks from specific mods, and replace them with blocks from other mods or vanilla Minecraft. This is especially useful when:
+> [!IMPORTANT]
+> **Make a backup and keep the old mod installed during the conversion.** If a world has already been saved with the original blocks missing, start from an earlier backup. BlockScanner needs the original IDs to recognize them.
 
-- Uninstalling mods from an existing world
-- Upgrading worlds between Minecraft versions
-- Fixing broken/missing blocks after mod updates
+## Choose your build
 
-## Features
+Install **one** JAR in the instance’s `mods` folder. Match the Minecraft version exactly and remove older copies of BlockScanner before starting the game.
 
-- **Block Scanning**: Scans for modded blocks around players or in specified areas
-- **Automatic Replacement**: Configurable mappings to replace blocks from one mod with another
-- **Property Preservation**: Maintains block rotation, direction, and other properties during replacement
-- **NBT Data Preservation**: Keeps inventory contents and other block entity data when replacing containers and machines
-- **Bulk Operations**: Process entire areas or maps with a single command
-- **Registry Scanning**: Identifies all modded blocks and items in your current installation
+| Minecraft | Forge build | Java | BlockScanner 1.1.0 |
+| --- | --- | --- | --- |
+| **1.16.5** | 36.2.42 | 8 | [Download for 1.16.5](https://github.com/0xE69/blockscanner/releases/download/v1.1.0/blockscanner-forge-1.16.5-1.1.0.jar) |
+| **1.18.2** | 40.3.12 | 17 | [Download for 1.18.2](https://github.com/0xE69/blockscanner/releases/download/v1.1.0/blockscanner-forge-1.18.2-1.1.0.jar) |
+| **26.3** | 66.1.14 | 25 | [Download for 26.3](https://github.com/0xE69/blockscanner/releases/download/v1.1.0/blockscanner-forge-26.3-1.1.0.jar) |
 
-## Commands
+[SHA-256 checksums](https://github.com/0xE69/blockscanner/releases/download/v1.1.0/SHA256SUMS.txt) · [Release notes](https://github.com/0xE69/blockscanner/releases/tag/v1.1.0)
 
-BlockScanner provides several commands, all accessible via `/blockscanner` or the shorthand `/bscan`.
+## First survey
 
-### Basic Commands
+Stand near a build that uses the mod. Enable cheats in a test world or use an account with operator level 2. Both `/bscan` and `/blockscanner` work.
 
-- `/bscan scan [radius]` - Scan for modded blocks around you
-- `/bscan replace <fromBlock> <toBlock> [radius]` - Replace specific blocks
-- `/bscan reload` - Reload configuration files
-- `/bscan addblock <fromBlock> <toBlock>` - Add a new block replacement rule
-- `/bscan listscanned` - List all scanned modded blocks
-- `/bscan generateconfig` - Generate a suggested replacement configuration
-
-### Area Processing
-
-- `/bscan activate [radius]` - Activate block replacements in an area
-- `/bscan processall` - Process all loaded chunks
-- `/bscan replacechunk <pos>` - Replace blocks in a specific chunk
-- `/bscan status` - Check replacement status
-
-### Map Operations
-
-- `/bscan scanmap <x1> <z1> <x2> <z2> [renderDistance]` - Scan a rectangular area of the map
-- `/bscan replacemap <x1> <z1> <x2> <z2> [renderDistance]` - Replace blocks in a map area
-- `/bscan stopmap` - Stop an in-progress map scan
-
-### Auto Scanning
-
-- `/bscan autoscan on|off` - Toggle automatic scanning around players
-- `/bscan autoscan status` - Check auto-scanning status
-
-### Registry Commands
-
-- `/bscan registryscan` - Scan and save all modded registry entries
-- `/bscan listmods` - List all mods with registry entries
-- `/bscan listitems [modid]` - List modded items (optionally filtered by mod)
-- `/bscan listblocks [modid]` - List modded blocks (optionally filtered by mod)
-
-## Configuration
-
-BlockScanner stores its configuration in the `config/blockscanner/` directory:
-
-- `block_replacements.json` - Main configuration file for block replacement rules
-- `suggested_replacements.json` - Generated suggestions based on scanned blocks
-- `modded_blocks.yml` - List of discovered modded blocks
-- `modded_items.yml` - List of discovered modded items
-
-### Block Replacement Format
-
-The block replacement configuration uses a simple JSON format:
-
-```json
-{
-  "modid:block_name": "minecraft:replacement_block",
-  "anothermod:some_block": "minecraft:stone",
-  "problematic:machine_block": "minecraft:furnace"
-}
+```text
+/bscan status
+/bscan scan 16
 ```
 
-## Automatic Replacement
+Wait for **Complete**. This checks a 33 × 33 × 33 cube within loaded chunks and lists the modded block types it finds. To see every ID discovered on this server so far, run `/bscan listscanned` or open `config/blockscanner/scanned_blocks.json`.
 
-When block replacement is active, the mod will:
+### Field exercise · Replace a test patch
 
-1. Preserve block orientation (e.g., a north-facing furnace remains north-facing)
-2. Maintain block states (e.g., slabs placed on the top half stay on the top half)
-3. Copy NBT data when possible (e.g., inventory contents in containers)
+On a **copy** of the world, place a few cobblestone blocks beside you. Run this once to turn nearby cobblestone into stone bricks.
 
-## Advanced Usage
-
-### Fixing Missing Blocks
-
-When a mod is uninstalled and leaves missing blocks, run these commands:
-
-1. `/bscan registryscan` - Scan all available blocks in current installation
-2. `/bscan scan 128` - Scan around the player for modded blocks
-3. `/bscan generateconfig` - Create suggested replacements
-4. Edit the suggested_replacements.json file to adjust replacements 
-5. Rename to block_replacements.json or copy the content to the existing file
-6. `/bscan reload` - Reload the configuration
-7. `/bscan activate 128` - Activate replacements
-
-### Map Processing
-
-For large servers or maps, use the map commands:
-
-```
-/bscan replacemap -1000 -1000 1000 1000 256
+```text
+/bscan replace minecraft:cobblestone minecraft:stone_bricks 2
 ```
 
-This will systematically teleport to positions covering the specified area, 
-activating replacements at each location.
+This changes **all** matching blocks within two blocks along each axis. It leaves your saved rules alone. Check `/bscan status` for the replacement count. For a real migration, follow the [one-chunk rehearsal](docs/OPERATIONS.md#rehearse-in-one-chunk) before scaling up.
 
-## Performance Considerations
+## Know the work area
 
-- Processing large areas can be resource-intensive
-- The mod uses multi-threading where possible to improve performance
-- For very large operations, consider increasing Java heap allocation
+![A radius 8 scan checks a 17-block cube. Activate 8 edits a 17 by 17 square at full height. A map from 0 0 to 31 15 covers 32 by 16 blocks at full height.](docs/assets/coverage.svg)
 
-## Compatibility
+| Your goal | Start here | What changes |
+| --- | --- | --- |
+| Identify blocks and items from an installed mod | `/bscan listmods` then `/bscan listblocks <modid>` | Registry lookup only |
+| Draft replacement rules from discoveries | `/bscan generateconfig` | Writes a separate suggestions file |
+| Apply reviewed rules in the current chunk | `/bscan replacechunk ~ ~ ~` | Edits the entire 16 × 16 column |
+| Survey a remote area | `/bscan scanmap 0 0 31 15` | May load or generate terrain |
+| Stop work | `/bscan deactivate` | Cancels the current job. Existing edits remain. |
 
-This mod is compatible with:
-- Minecraft Forge 1.18.2
-- Single player and multiplayer servers
-- Most other Forge mods
+> [!WARNING]
+> **Autoscan applies replacement rules.** It starts disabled. Use `/bscan autoscan off` to stop automatic work around players. Use `/bscan scan` for a local survey without replacements.
 
-## License
+## Operator’s desk
 
-Crafting Dead Copyright (C) 2022 NexusNode LTD
-This mod is available under the terms of the Non-Commercial Software License Agreement.
+- [**Plan a migration**](docs/OPERATIONS.md) · Review JSON rules, test a chunk, check inventories and recover from a bad edit.
+- [**Look up a command**](docs/COMMANDS.md) · Check defaults, coordinates, limits and which operations can change the world.
+- [**Build and verify**](docs/BUILDING.md) · Compile each Forge target, run the test suite and check mod discovery.
 
-## Credits
+BlockScanner copies compatible block properties and skips incompatible block entities. Check containers and machines in a copy of your own modpack. The three builds let you run the tool on different Minecraft versions. World upgrades remain a separate step.
 
-Developed by NexusNode team
+---
+
+Developed by **NexusNode**. Crafting Dead copyright © 2022 NexusNode LTD. See the [source notice](src/main/java/com/nexusnode/blockscanner/ServerCommands.java) for the Non-Commercial Software License Agreement and [Forge license](LICENSE.txt) for the bundled Forge materials.

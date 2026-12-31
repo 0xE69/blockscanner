@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="304" viewBox="0 0 1120 304" role="img" aria-labelledby="title desc">
+  <title id="title">Which blocks does a command touch?</title>
+  <desc id="desc">A local scan reaches a cube. Activate covers a square through the world's full height. A map scan covers a full-height rectangle and may load new chunks.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="8" y="8" width="1.6" height="1.6" fill="#598896" opacity=".28"/>
+    </pattern>
+    <g id="column" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-62 0L0 31 62 0V119L0 150-62 119Z" fill="currentColor" fill-opacity=".09"/>
+      <path d="M-62 0L0-31 62 0 0 31Z" fill="currentColor" fill-opacity=".22"/>
+      <path d="M0 31V150M-62 119L0 88 62 119M0 88V-31" stroke-dasharray="4 5" fill="none" opacity=".65"/>
+    </g>
+    <g id="center" fill="#fbbe6e" stroke="#ffe1aa" stroke-width="1">
+      <path d="M0-8L8-4V4L0 8-8 4V-4Z"/>
+      <path d="M-8-4L0 0 8-4M0 0V8" fill="none"/>
+    </g>
+    <path id="measure" d="M0-31V150M-5-31H5M-5 150H5" stroke="#84a6ac" fill="none" stroke-width="1.5"/>
+  </defs>
+  <path fill="#0e1b25" d="M0 0H1120V304H0Z"/>
+  <path fill="url(#dots)" d="M0 0H1120V304H0Z"/>
+  <path d="M372 25V279M744 25V279" stroke="#35515a"/>
+  <g font-family="Consolas,monospace" font-weight="bold" font-size="20" text-anchor="middle">
+    <g transform="translate(186 61)">
+      <use xlink:href="#column" color="#50707b"/>
+      <g transform="translate(0 29)" stroke="#67eec0" stroke-width="2" stroke-linejoin="round" fill="#46c19a">
+        <path d="M-62 0L0 31 62 0V61L0 92-62 61Z" fill-opacity=".22"/>
+        <path d="M-62 0L0-31 62 0 0 31Z" fill-opacity=".42"/>
+        <path d="M0 31V92M-62 61L0 30 62 61" fill="none" stroke-dasharray="4 4"/>
+        <path d="M85 0V61M80 0H90M80 61H90" stroke-width="1.5"/>
+      </g>
+      <use xlink:href="#center" y="60"/>
+      <text y="185" fill="#76eaca">/bscan scan 8</text>
+      <text y="216" fill="#d7e3e8" font-weight="normal" font-family="Arial,sans-serif">17 × 17 × 17 blocks</text>
+    </g>
+    <g transform="translate(558 61)">
+      <use xlink:href="#column" color="#ffbe71"/>
+      <path d="M-62 30L0 61 62 30M-62 60L0 91 62 60M-62 90L0 121 62 90" stroke="#f9b965" fill="none" opacity=".47"/>
+      <use xlink:href="#center" y="60"/>
+      <use xlink:href="#measure" x="85"/>
+      <text y="185" fill="#ffbe71">/bscan activate 8</text>
+      <text y="216" fill="#d7e3e8" font-weight="normal" font-family="Arial,sans-serif">17 × 17 blocks, full height</text>
+    </g>
+    <g transform="translate(930 61)">
+      <g stroke="#67eec0" stroke-width="1.8" stroke-linejoin="round" fill="#46c19a">
+        <path d="M-93 0L31 62 93 31V119L31 150-93 88Z" fill-opacity=".12"/>
+        <path d="M-93 0L-31-31 93 31 31 62Z" fill-opacity=".33"/>
+        <path d="M-31 31L31 0M31 62V150M-31 31V119M-93 88L-31 57 93 119M-31 57V-31" stroke-dasharray="4 4" fill="none"/>
+      </g>
+      <path d="M-98-5h10v10h-10zM88 26h10v10H88z" fill="#f8fbf6"/>
+      <use xlink:href="#measure" x="114"/>
+      <text y="185" fill="#76eaca">/bscan scanmap 0 0 31 15</text>
+      <text y="216" fill="#d7e3e8" font-weight="normal" font-family="Arial,sans-serif">32 × 16 blocks, full height</text>
+    </g>
+  </g>
+</svg>

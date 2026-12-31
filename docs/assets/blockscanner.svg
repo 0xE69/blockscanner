@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="342" viewBox="0 0 1200 342" role="img" aria-labelledby="title desc">
+  <title id="title">BlockScanner • Minecraft Forge</title>
+  <desc id="desc">A scanner highlights an amber block in an isometric cutaway of a world. Run /bscan scan 16 to survey the area around you.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".2">
+      <stop stop-color="#0c1620"/><stop offset="1" stop-color="#112a32"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#3efeb2" stop-opacity="0"/><stop offset="1" stop-color="#46f7c6" stop-opacity=".26"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#4effbf" stop-opacity=".20"/><stop offset="1" stop-color="#4effbf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0L72 36M0 36L72 0" stroke="#77cabf" stroke-opacity=".13"/>
+    </pattern>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect x="8" y="8" width="1.6" height="1.6" fill="#598896" opacity=".28"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="gridMask"><rect x="580" width="240" height="342" fill="url(#fade)"/><rect x="820" width="380" height="342" fill="white"/></mask>
+    <path id="B" d="M0 0h4v1H0ZM0 1h1v1H0ZM4 1h1v1H4ZM0 2h1v1H0ZM4 2h1v1H4ZM0 3h4v1H0ZM0 4h1v1H0ZM4 4h1v1H4ZM0 5h1v1H0ZM4 5h1v1H4ZM0 6h4v1H0Z"/>
+    <path id="L" d="M0 0h1v1H0ZM0 1h1v1H0ZM0 2h1v1H0ZM0 3h1v1H0ZM0 4h1v1H0ZM0 5h1v1H0ZM0 6h5v1H0Z"/>
+    <path id="O" d="M1 0h3v1H1ZM0 1h1v1H0ZM4 1h1v1H4ZM0 2h1v1H0ZM4 2h1v1H4ZM0 3h1v1H0ZM4 3h1v1H4ZM0 4h1v1H0ZM4 4h1v1H4ZM0 5h1v1H0ZM4 5h1v1H4ZM1 6h3v1H1Z"/>
+    <path id="C" d="M1 0h4v1H1ZM0 1h1v1H0ZM0 2h1v1H0ZM0 3h1v1H0ZM0 4h1v1H0ZM0 5h1v1H0ZM1 6h4v1H1Z"/>
+    <path id="K" d="M0 0h1v1H0ZM4 0h1v1H4ZM0 1h1v1H0ZM4 1h1v1H4ZM0 2h1v1H0ZM3 2h1v1H3ZM0 3h3v1H0ZM0 4h1v1H0ZM3 4h1v1H3ZM0 5h1v1H0ZM4 5h1v1H4ZM0 6h1v1H0ZM4 6h1v1H4Z"/>
+    <path id="S" d="M1 0h4v1H1ZM0 1h1v1H0ZM0 2h1v1H0ZM1 3h3v1H1ZM4 4h1v1H4ZM4 5h1v1H4ZM0 6h4v1H0Z"/>
+    <path id="A" d="M1 0h3v1H1ZM0 1h1v1H0ZM4 1h1v1H4ZM0 2h1v1H0ZM4 2h1v1H4ZM0 3h5v1H0ZM0 4h1v1H0ZM4 4h1v1H4ZM0 5h1v1H0ZM4 5h1v1H4ZM0 6h1v1H0ZM4 6h1v1H4Z"/>
+    <path id="N" d="M0 0h1v1H0ZM4 0h1v1H4ZM0 1h2v1H0ZM4 1h1v1H4ZM0 2h2v1H0ZM4 2h1v1H4ZM0 3h1v1H0ZM2 3h1v1H2ZM4 3h1v1H4ZM0 4h1v1H0ZM3 4h2v1H3ZM0 5h1v1H0ZM3 5h2v1H3ZM0 6h1v1H0ZM4 6h1v1H4Z"/>
+    <path id="E" d="M0 0h5v1H0ZM0 1h1v1H0ZM0 2h1v1H0ZM0 3h4v1H0ZM0 4h1v1H0ZM0 5h1v1H0ZM0 6h5v1H0Z"/>
+    <path id="R" d="M0 0h4v1H0ZM0 1h1v1H0ZM4 1h1v1H4ZM0 2h1v1H0ZM4 2h1v1H4ZM0 3h4v1H0ZM0 4h1v1H0ZM2 4h1v1H2ZM0 5h1v1H0ZM3 5h1v1H3ZM0 6h1v1H0ZM4 6h1v1H4Z"/>
+    <g id="block"><use xlink:href="#B" x="0"/><use xlink:href="#L" x="6"/><use xlink:href="#O" x="12"/><use xlink:href="#C" x="18"/><use xlink:href="#K" x="24"/></g>
+    <g id="scanner"><use xlink:href="#S" x="0"/><use xlink:href="#C" x="6"/><use xlink:href="#A" x="12"/><use xlink:href="#N" x="18"/><use xlink:href="#N" x="24"/><use xlink:href="#E" x="30"/><use xlink:href="#R" x="36"/></g>
+    <path id="plane" d="M0 -90L180 0 0 90 -180 0Z"/>
+    <g id="lines" fill="none">
+      <path d="M-144 18L36 -72M-108 36L72 -54M-72 54L108 -36M-36 72L144 -18"/>
+      <path d="M144 18L-36 -72M108 36L-72 -54M72 54L-108 -36M36 72L-144 -18"/>
+    </g>
+    <g id="stratum" stroke="#0b2229" stroke-width="2" stroke-linejoin="round">
+      <path d="M-180 0L0 90V119L-180 29Z" fill="#35616a"/>
+      <path d="M180 0L0 90V119L180 29Z" fill="#214651"/>
+      <path d="M-144 18v29M-108 36v29M-72 54v29M-36 72v29M36 72v29M72 54v29M108 36v29M144 18v29"/>
+    </g>
+    <g id="target" stroke="#ffc362" stroke-linejoin="round" stroke-width="1.8">
+      <path d="M0 -18L36 0 0 18 -36 0Z" fill="#ffe092"/>
+      <path d="M-36 0L0 18V56L-36 38Z" fill="#ffae4d"/>
+      <path d="M36 0L0 18V56L36 38Z" fill="#e67b35"/>
+      <path d="M-25 19l8 4v8l-8-4zM-14 34l6 3v6l-6-3zM14 23l10-5v10l-10 5z" fill="#bc5a2b" stroke="none"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0 -5V5" stroke="#79aeae" stroke-width="1.5"/>
+  </defs>
+  <path fill="url(#background)" d="M0 0H1200V342H0Z"/>
+  <path fill="url(#dots)" d="M0 0H1200V342H0Z"/>
+  <path fill="url(#grid)" mask="url(#gridMask)" d="M0 0H1200V342H0Z"/>
+  <ellipse cx="940" cy="168" rx="302" ry="211" fill="url(#light)"/>
+  <g font-family="Consolas,monospace" font-weight="bold">
+    <path d="M56 53v15m7-15v15m7-15v15" stroke="#ffbd66" stroke-width="4"/>
+    <text x="89" y="67" fill="#a0bec4" font-size="18" letter-spacing="2.8">MINECRAFT FORGE  /  FIELD MANUAL</text>
+    <g transform="translate(55 105) scale(8.8 9.8)" shape-rendering="crispEdges">
+      <use xlink:href="#block" y=".62" fill="#6d8b98"/><use xlink:href="#scanner" x="30.5" y=".62" fill="#1d786f"/>
+      <use xlink:href="#block" fill="#eff6ed"/><use xlink:href="#scanner" x="30.5" fill="#63efc0"/>
+    </g>
+    <text x="55" y="224" fill="#c2d6dc" font-family="Arial,sans-serif" font-weight="normal" font-size="25">Find and replace blocks before removing a mod.</text>
+    <text x="55" y="290" fill="#66f2c4" font-size="23">&gt;</text>
+    <text x="83" y="290" fill="#eff6ed" font-size="23">/bscan scan 16</text>
+    <path d="M272 289h13" stroke="#ffbd66" stroke-width="4"/>
+  </g>
+  <g transform="translate(943 160)">
+    <use xlink:href="#plane" y="76" fill="#071320" opacity=".5"/>
+    <use xlink:href="#stratum" y="29"/>
+    <use xlink:href="#stratum"/>
+    <use xlink:href="#plane" fill="#4b8683"/>
+    <path d="M-144 18l36-18 36 18-36 18zM-72 -18l36-18 36 18-36 18zM0 54l36-18 36 18-36 18zM72 -18l36-18 36 18-36 18z" fill="#609c93"/>
+    <path d="M-108 -36l36-18 36 18-36 18zM36 0l36-18 36 18-36 18zM-36 36l36-18 36 18-36 18z" fill="#306765"/>
+    <use xlink:href="#lines" stroke="#183b41" stroke-width="2"/>
+    <use xlink:href="#plane" stroke="#6bb7a6" stroke-width="2" fill="none"/>
+    <path d="M-180 0v-87l180-90 180 90V0M0 -90v-87M0 90V3" stroke="#8de8d0" stroke-width="1.7" fill="none" stroke-dasharray="5 6" opacity=".7"/>
+    <path d="M-180 -87L0 3 180 -87" fill="none" stroke="#80e9d3" stroke-width="1.5" opacity=".4" stroke-dasharray="5 6"/>
+    <g transform="translate(0 -31)">
+      <use xlink:href="#plane" fill="#64f5c0" opacity=".18"/>
+      <use xlink:href="#lines" stroke="#73f9d6" opacity=".48"/>
+      <path d="M-180 -56V0L0 90 180 0V-56L0 34Z" fill="url(#beam)"/>
+      <use xlink:href="#plane" stroke="#64f5c0" stroke-width="9" opacity=".15" fill="none"/>
+      <use xlink:href="#plane" stroke="#76ffcf" stroke-width="2.5" fill="none"/>
+    </g>
+    <path d="M-36 -60V0L0 18 36 0V-60" fill="#ffc565" fill-opacity=".16" stroke="#ffcb79" stroke-width="2" stroke-dasharray="4 5"/>
+    <use xlink:href="#target" y="-97"/>
+    <path d="M-51 -108v-16h16m70 0h16v16m0 58v16H35m-70 0h-16v-16" stroke="#ffcf7e" stroke-width="3" fill="none"/>
+    <path d="M-136 74l14 7v8l-14-7zM-96 63l8 4v8l-8-4zM-29 116l8 4v8l-8-4zM49 94l14-7v12l-14 7zM119 49l9-4v6l-9 4z" fill="#689395" opacity=".64"/>
+    <use xlink:href="#cross" x="-206" y="-105"/><use xlink:href="#cross" x="206" y="-105"/>
+    <use xlink:href="#cross" x="-206" y="126"/><use xlink:href="#cross" x="206" y="126"/>
+  </g>
+</svg>

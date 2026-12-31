@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+group = 'com.nexusnode.blockscanner'
+version = file('../../gradle.properties').withInputStream { input ->
+    def p = new Properties()
+    p.load(input)
+    p.mod_version
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+def helpOnly = project.hasProperty('serverHelp')
+minecraft {
+    runs {
+        configureEach { workingDir = layout.projectDirectory.dir('run') }
+        register('client')
+        register('server') {
+            args '--nogui'
+            if (helpOnly) args '--help'
+        }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.14')
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+sourceSets.test.java.srcDir '../../src/test/java'
+sourceSets.main {
+    java.srcDir '../../src/main/java'
+    resources.srcDir '../../src/main/resources'
+}
+apply from: '../../gradle/common.gradle'
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand mc: '26.3', loader: '66', version: project.version }
+}
